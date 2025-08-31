@@ -1,0 +1,33 @@
+{
+    "name": "Dev Container",
+
+    "dockerComposeFile": [
+        "compose.yaml"
+    ],
+    // Ensure DB starts with the dev container
+    "service": "dev",
+
+    "runServices": ["db"],
+
+    // Open VSCode at this folder
+    "workspaceFolder": "/workspace",
+    
+    // Pass path to compose.yaml
+    "initializeCommand": "echo WORKSPACE=${localWorkspaceFolder} > .devcontainer/.env",
+
+    "remoteUser": "vscode",
+
+    "features": {
+        "git": "os-provided", // Enable VSCode functionality to re-use git credentials: https://stackoverflow.com/a/73327749
+        "sshd": "latest"      // "Add a SSH server into a container so that you can use an external terminal, sftp, or SSHFS to interact with it." https://github.com/microsoft/vscode-dev-containers/blob/main/script-library/docs/sshd.md
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+            ]
+        }
+    },
+    // In the hope of shutting down containers before rebuilding them
+    "shutdownAction": "stopCompose"
+}
